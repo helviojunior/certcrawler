@@ -57,6 +57,12 @@ func (dw *DbWriter) Write(host *models.Host) error {
 	//dw.conn.CreateInBatches(host.Certificates, 50)
 	//dw.conn.CreateInBatches(host.FQDNs, 50)
 
+	// The same host is handed to every writer, and a previous DbWriter (e.g.
+	// the control DB) fills in the primary keys from its own database. Reusing
+	// them here would collide with unrelated rows, so let this database assign
+	// its own IDs; rows are matched by hash through ON CONFLICT.
+	host.ResetID()
+
 	return dw.conn.CreateInBatches(host, 50).Error
 }
 
