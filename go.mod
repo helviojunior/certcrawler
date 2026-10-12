@@ -7,7 +7,7 @@ require (
 	github.com/charmbracelet/lipgloss v1.1.1-0.20250404203927-76690c660834
 	github.com/charmbracelet/log v0.4.0
 	github.com/glebarez/sqlite v1.11.0
-	github.com/helviojunior/gopathresolver v0.1.0
+	github.com/helviojunior/gopathresolver v0.1.6
 	github.com/lair-framework/go-nmap v0.0.0-20191202052157-3507e0b03523
 	github.com/miekg/dns v1.1.65
 	github.com/prometheus/procfs v0.20.1
